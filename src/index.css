@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Playfair Display", "Georgia", serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -7,6 +9,68 @@
 
 :root {
   color-scheme: light;
+
+  --ink: #3d2c45;
+  --ink-soft: #5b4a63;
+  --ink-muted: #6b5a72;
+  --ink-faint: #8a7a90;
+  --accent: #a86b9c;
+  --brand: #3d2c45;
+  --brand-contrast: #ffffff;
+
+  --page-1: #f7f1ee;
+  --page-2: #f4ecf6;
+  --page-3: #f9eef0;
+
+  --glass-bg: rgba(255, 255, 255, 0.35);
+  --glass-bg-strong: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-border-strong: rgba(255, 255, 255, 0.7);
+  --glass-shadow: rgba(122, 74, 122, 0.12);
+  --glass-shadow-strong: rgba(122, 74, 122, 0.15);
+  --overlay-bg: rgba(42, 31, 48, 0.4);
+
+  --blob-1: #e8a7c3;
+  --blob-2: #b9a3e0;
+  --blob-3: #f4d9a3;
+  --blob-4: #c9a7d8;
+
+  --input-bg: rgba(255, 255, 255, 0.55);
+  --input-placeholder: #9c8ba0;
+  --success: #059669;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ink: #f3ecf5;
+  --ink-soft: #d9c9de;
+  --ink-muted: #b6a4bd;
+  --ink-faint: #9686a0;
+  --accent: #e6a9d1;
+  --brand: #7a4f86;
+  --brand-contrast: #ffffff;
+
+  --page-1: #1b1420;
+  --page-2: #221a29;
+  --page-3: #1c1522;
+
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-bg-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-strong: rgba(255, 255, 255, 0.18);
+  --glass-shadow: rgba(0, 0, 0, 0.45);
+  --glass-shadow-strong: rgba(0, 0, 0, 0.55);
+  --overlay-bg: rgba(6, 4, 9, 0.65);
+
+  --blob-1: #7a3d63;
+  --blob-2: #5a4a8f;
+  --blob-3: #8a6a2f;
+  --blob-4: #6b4a7c;
+
+  --input-bg: rgba(255, 255, 255, 0.08);
+  --input-placeholder: #7c6d84;
+  --success: #34d399;
 }
 
 * {
@@ -21,9 +85,10 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: #f7f1ee;
-  color: #3d3245;
+  background: var(--page-1);
+  color: var(--ink-soft);
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1, h2, h3, .font-display {
@@ -77,24 +142,29 @@ h1, h2, h3, .font-display {
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.35);
+  background: var(--glass-bg);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 8px 32px rgba(122, 74, 122, 0.12);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .glass-panel-strong {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--glass-bg-strong);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 32px rgba(122, 74, 122, 0.15);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: 0 8px 32px var(--glass-shadow-strong);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.glass-dark {
-  background: rgba(61, 50, 69, 0.35);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+.glass-input {
+  background: var(--input-bg);
+  border: 1px solid var(--glass-border-strong);
+  color: var(--ink);
+}
+
+.glass-input::placeholder {
+  color: var(--input-placeholder);
 }
